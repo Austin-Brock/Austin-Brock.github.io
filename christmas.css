@@ -1,0 +1,389 @@
+/* ============================================================
+   CHRISTMAS OVERLAY THEME  —  seasonal, fully self-contained
+   ============================================================
+
+   TO TURN OFF (after the holidays):
+     1. remove  class="christmas"  from the <html> tag
+     2. remove  <link rel="stylesheet" href="christmas.css" />
+     3. remove  <script src="christmas.js"></script>   (index.html only)
+   ...in index.html and contact.html. Nothing else to undo —
+   this file never edits base styles, it only overrides them.
+
+   Everything below is scoped to html.christmas, which outranks
+   :root, so the base tokens in style.css stay untouched.
+   ============================================================ */
+
+/* ─── TOKENS: cyan terminal → holly red on evergreen ─────── */
+html.christmas {
+  /* deep pine night instead of blue-black */
+  --bg:        #070d0b;
+  --bg2:       #0b1411;
+  --bg3:       #101d18;
+  --bg4:       #16281f;
+  --border:    #1d3329;
+  --border2:   #2c4a3c;
+
+  /* holly red replaces cyan as the primary accent */
+  --cyan:      #ff5a5f;
+  --cyan-dim:  #cc3d45;
+
+  --purple:    #8fd3ff;   /* frost blue */
+  --green:     #3fbf6f;   /* fir */
+  --green-br:  #62d98b;
+  --yellow:    #f5c95c;   /* tinsel gold */
+  --orange:    #e9a23b;   /* candlelight */
+  --red:       #e5383b;   /* cranberry */
+
+  /* snow-white text on a green-black ground */
+  --text:      #d3ddd6;
+  --text-dim:  #7d9186;
+  --text-br:   #f4faf6;
+}
+
+/* ─── BACKGROUND EFFECTS ─────────────────────────────────── */
+html.christmas .grid-bg {
+  background-image:
+    linear-gradient(rgba(98,217,139,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(98,217,139,.028) 1px, transparent 1px);
+}
+
+html.christmas .scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(244,250,246,.012) 2px,
+    rgba(244,250,246,.012) 4px
+  );
+}
+
+/* cold moonlight from above, fireside glow from below */
+html.christmas body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%,   rgba(143,211,255,.060), transparent 70%),
+    radial-gradient(ellipse 100% 45% at 50% 100%, rgba(255,90,95,.060), transparent 70%);
+}
+
+/* ─── TRANSLUCENT PANELS retinted to the new --bg ────────── */
+html.christmas #desktop-nav     { background: rgba(7,13,11,.92); }
+html.christmas #hamburger-nav   { background: rgba(7,13,11,.96); }
+html.christmas .project-overlay { background: rgba(7,13,11,.80); }
+html.christmas .about-img-label { background: rgba(7,13,11,.80); }
+
+/* ─── HARDCODED cyan rgba() → holly red ──────────────────── */
+html.christmas .nav-resume:hover      { background: rgba(255,90,95,.12) !important; }
+html.christmas .menu-links a:hover    { background: rgba(255,90,95,.06); }
+html.christmas .btn-primary:hover     { background: rgba(255,90,95,.12);
+                                        box-shadow: 0 0 18px rgba(255,90,95,.25); }
+html.christmas .project-card:hover    { box-shadow: 0 8px 32px rgba(255,90,95,.10); }
+html.christmas .proj-link-btn         { background: rgba(255,90,95,.12); }
+html.christmas .proj-link-btn:hover   { background: rgba(255,90,95,.22); }
+html.christmas .tag                   { border-color: rgba(255,90,95,.32); }
+html.christmas .contact-row:hover     { border-color: rgba(255,90,95,.32); }
+
+html.christmas .img-scanline {
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 3px,
+    rgba(244,250,246,.04) 3px, rgba(244,250,246,.04) 4px
+  );
+}
+
+/* ─── FIRESIDE GLOW ──────────────────────────────────────── */
+/* the terminal glow breathes slowly, like a fire settling */
+@keyframes xm-fireside {
+  0%, 100% { box-shadow: 0 0 44px rgba(255,90,95,.09), 0 20px 60px rgba(0,0,0,.65); }
+  50%      { box-shadow: 0 0 62px rgba(245,201,92,.14), 0 20px 60px rgba(0,0,0,.65); }
+}
+
+html.christmas .terminal-window {
+  animation: xm-fireside 7s ease-in-out infinite;
+}
+
+/* .contact-terminal sets its own box-shadow in style.css; the
+   animation above outranks it while running, but state it plainly
+   so the colour never depends on animation priority. */
+html.christmas .contact-terminal {
+  box-shadow: 0 0 40px rgba(255,90,95,.09), 0 16px 48px rgba(0,0,0,.55);
+}
+
+html.christmas .logo-name   { text-shadow: 0 0 9px rgba(255,90,95,.45); }
+
+/* section numbers get a faint red halo */
+html.christmas .section-num {
+  text-shadow: 0 0 10px rgba(255,90,95,.35);
+  opacity: .9;
+}
+
+/* ─── SEASONAL GLYPHS ────────────────────────────────────── */
+html.christmas .logo::after {
+  content: " 🎄";
+  margin-left: .35rem;
+}
+
+html.christmas .sb-center::before { content: "🎄\00a0"; }
+html.christmas .sb-center::after  { content: "\00a0🎁"; }
+
+/* ─── SEASONAL COPY ──────────────────────────────────────── */
+/* Swapped in CSS rather than in the markup so the toggle at the
+   top of this file reverts the wording too. font-size:0 collapses
+   the original string; ::before supplies the replacement at the
+   size the span would have inherited. */
+html.christmas #profile .t-prompt { font-size: 0; }
+html.christmas #profile .t-prompt::before {
+  content: "austin@northpole";
+  font-size: .82rem;
+}
+
+html.christmas #profile .terminal-title { font-size: 0; }
+html.christmas #profile .terminal-title::before {
+  content: "austin@northpole:~";
+  font-size: .72rem;
+}
+
+html.christmas #contact .terminal-title { font-size: 0; }
+html.christmas #contact .terminal-title::before {
+  content: "letter_to_santa.sh";
+  font-size: .72rem;
+}
+
+/* .sb-left is: [⎇ main] [0 errors] [0 warnings] — the third child
+   becomes the countdown. christmas.js sets --xm-count to the number
+   of sleeps left; the fallback shows if the script is absent. */
+html.christmas .sb-left .sb-item:nth-child(3) { font-size: 0; }
+html.christmas .sb-left .sb-item:nth-child(3)::before {
+  content: var(--xm-count, "1 cocoa cooling");
+  font-size: .67rem;
+}
+
+/* ─── ACCESSIBILITY ──────────────────────────────────────── */
+/* the glow is decorative; honour a reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html.christmas .terminal-window {
+    animation: none;
+    box-shadow: 0 0 48px rgba(255,90,95,.11), 0 20px 60px rgba(0,0,0,.65);
+  }
+}
+
+/* ─── RESUME PAGE (contact.html) ─────────────────────────── */
+/* NOTE: .btn-color-2 has no definition in style.css, so this
+   back link renders as a default browser link year-round. The
+   rules below only dress it for the season. */
+html.christmas .btn-color-2 {
+  display: inline-block;
+  margin: 1.4rem 0 1rem 1.4rem;
+  padding: .55rem 1.2rem;
+  font-family: var(--font);
+  font-size: .78rem;
+  letter-spacing: .06em;
+  color: var(--cyan);
+  background: rgba(255,90,95,.10);
+  border: 1px solid var(--cyan);
+  transition: background 180ms, box-shadow 180ms;
+}
+
+html.christmas .btn-color-2:hover {
+  background: rgba(255,90,95,.22);
+  box-shadow: 0 0 18px rgba(255,90,95,.25);
+}
+
+html.christmas .btn-color-2::before { content: "\00a0←\00a0"; }
+
+/* ─── HOLLY SPRIG CORNERS ────────────────────────────────── */
+/* Holly and berries tucked into a corner, drawn as an inline SVG
+   so it costs no request. Decorative and non-interactive. */
+html.christmas .terminal-window,
+html.christmas .project-card { position: relative; }
+
+html.christmas .terminal-window::before,
+html.christmas .project-card::before {
+  content: '';
+  position: absolute;
+  width: 66px;
+  height: 66px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 66'%3E%3Cg opacity='.95'%3E%3Cg transform='translate%2837 37%29 rotate%28135%29 scale%281.1%29'%3E%3Cpath d='M0,-14 C2,-10 6,-11 5,-7 C9,-7 8,-3 6,-1 C9,1 8,5 5,5 C6,9 2,9 0,13 C-2,9 -6,9 -5,5 C-8,5 -9,1 -6,-1 C-8,-3 -9,-7 -5,-7 C-6,-11 -2,-10 0,-14 Z' fill='%2317713d'/%3E%3Cpath d='M0,-11 L0,11' fill='none' stroke='%23000' stroke-opacity='.25' stroke-width='.8' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%2840 19%29 rotate%2880%29 scale%281.3%29'%3E%3Cpath d='M0,-14 C2,-10 6,-11 5,-7 C9,-7 8,-3 6,-1 C9,1 8,5 5,5 C6,9 2,9 0,13 C-2,9 -6,9 -5,5 C-8,5 -9,1 -6,-1 C-8,-3 -9,-7 -5,-7 C-6,-11 -2,-10 0,-14 Z' fill='%231f8a4c'/%3E%3Cpath d='M0,-11 L0,11' fill='none' stroke='%23000' stroke-opacity='.25' stroke-width='.8' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%2819 40%29 rotate%28170%29 scale%281.3%29'%3E%3Cpath d='M0,-14 C2,-10 6,-11 5,-7 C9,-7 8,-3 6,-1 C9,1 8,5 5,5 C6,9 2,9 0,13 C-2,9 -6,9 -5,5 C-8,5 -9,1 -6,-1 C-8,-3 -9,-7 -5,-7 C-6,-11 -2,-10 0,-14 Z' fill='%232aa35b'/%3E%3Cpath d='M0,-11 L0,11' fill='none' stroke='%23000' stroke-opacity='.25' stroke-width='.8' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='5' fill='%23e0283a'/%3E%3Ccircle cx='14.5' cy='14.5' r='1.2' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='25' cy='13' r='4.2' fill='%23e0283a'/%3E%3Ccircle cx='23.7' cy='11.7' r='1.1' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='13' cy='25' r='4.2' fill='%23e0283a'/%3E%3Ccircle cx='11.7' cy='23.7' r='1.1' fill='%23fff' opacity='.6'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* bottom-right on both, clear of the window dots, the prompt
+   text and the cards' "live" badge */
+html.christmas .project-card::before,
+html.christmas .terminal-window::before { bottom: 0; right: 0; transform: rotate(180deg); }
+
+@media (max-width: 600px) {
+  html.christmas .terminal-window::before,
+  html.christmas .project-card::before { width: 46px; height: 46px; }
+}
+
+/* ─── STRING LIGHTS (built by christmas.js) ──────────────── */
+/* A wire of bulbs under the header. Two layers of bulbs twinkle
+   in turn; the strip ignores all pointer events. */
+.xm-lights {
+  position: fixed;
+  top: 3.5rem;            /* nav height, identical at every breakpoint */
+  left: 0;
+  right: 0;
+  height: 18px;
+  border-top: 1px solid rgba(244,250,246,.14);
+  pointer-events: none;
+  z-index: 997;
+}
+
+.xm-lights::before,
+.xm-lights::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-size: 168px 18px;
+  animation: xm-twinkle 2.4s ease-in-out infinite;
+}
+
+.xm-lights::before {
+  background-image:
+    radial-gradient(circle at 21px 6px,  #ff5a5f 0, #ff5a5f 2.5px, rgba(255,90,95,.32) 3.5px, transparent 9px),
+    radial-gradient(circle at 105px 6px, #f5c95c 0, #f5c95c 2.5px, rgba(245,201,92,.32) 3.5px, transparent 9px);
+}
+
+.xm-lights::after {
+  background-image:
+    radial-gradient(circle at 63px 6px,  #62d98b 0, #62d98b 2.5px, rgba(98,217,139,.32) 3.5px, transparent 9px),
+    radial-gradient(circle at 147px 6px, #8fd3ff 0, #8fd3ff 2.5px, rgba(143,211,255,.32) 3.5px, transparent 9px);
+  animation-delay: -1.2s;
+}
+
+@keyframes xm-twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .35; }
+}
+
+/* ─── FALLING SNOW (built by christmas.js) ───────────────── */
+/* Snow drifting down the viewport. The layer ignores all pointer
+   events, so it never blocks the page. */
+.xm-snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 998;           /* beneath the nav (1000), above sections (1) */
+}
+
+.xm-flake {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.xm-flake svg { display: block; overflow: visible; }
+
+/* ─── HANGING ORNAMENT (built by christmas.js) ───────────── */
+/* Hangs from the header's bottom edge. The wrapper ignores all
+   pointer events — only the bauble itself is grabbable. */
+.xm-ornament-wrap {
+  position: fixed;
+  top: 3.5rem;            /* nav height */
+  left: 20%;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.xm-ornament-wrap svg { display: block; overflow: visible; }
+
+.xm-thread { stroke: rgba(244,250,246,.45); stroke-width: 1; }
+.xm-wood   { fill: none; stroke: #5a3a1f; stroke-linecap: round; }
+
+.xm-ornament {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;     /* let a touch drag the bauble, not scroll the page */
+}
+
+.xm-ornament-wrap.is-grabbed .xm-ornament { cursor: grabbing; }
+
+.xm-ball  { fill: #d62839; stroke: #8f1622; stroke-width: 1; transition: fill 200ms; }
+.xm-band  { fill: none; stroke: #f5c95c; stroke-width: 1.4; stroke-linecap: round; }
+.xm-cap   { fill: #f5c95c; stroke: #a8842c; stroke-width: .8; }
+.xm-loop  { fill: none; stroke: #f5c95c; stroke-width: 1.2; }
+.xm-shine { fill: #fff; opacity: .5; }
+
+.xm-ornament-wrap.is-hover   .xm-ball,
+.xm-ornament-wrap.is-grabbed .xm-ball { fill: #f04455; }
+
+@media (max-width: 600px) {
+  .xm-ornament-wrap {
+    left: 10%;
+    transform: scale(.8);
+    transform-origin: top center;
+  }
+}
+
+/* ─── CORNER BOUGH (built by christmas.js) ───────────────── */
+/* A fir bough reaching in from the top-right, below the header,
+   hung with a few baubles. */
+.xm-bough {
+  position: fixed;
+  top: 3.5rem;            /* nav height */
+  right: 0;
+  z-index: 998;
+  pointer-events: none;
+  transform-origin: top right;
+  animation: xm-sway 6s ease-in-out infinite;
+}
+
+.xm-bough svg { display: block; overflow: visible; }
+
+@keyframes xm-sway {
+  0%, 100% { transform: rotate(-1.4deg); }
+  50%      { transform: rotate(1.6deg); }
+}
+
+@media (max-width: 600px) {
+  .xm-bough { animation: none; transform: scale(.65); }
+}
+
+/* ─── PEEKING SNOWMAN (built by christmas.js) ────────────── */
+/* Tucked behind the about photo so only his hat and head show over
+   the top edge. isolation + an explicit z-index on the photo keep him
+   behind the image but still above the section background. */
+html.christmas .about-img-wrap { isolation: isolate; }
+html.christmas .about-pic { position: relative; z-index: 1; }
+/* the caption overlays the photo, so it has to clear the raised image */
+html.christmas .about-img-label { z-index: 2; }
+
+.xm-snowman {
+  position: absolute;
+  z-index: 0;              /* behind the photo */
+  top: -68px;
+  right: 34px;
+  pointer-events: none;
+  animation: xm-bob 3.6s ease-in-out infinite;
+}
+
+.xm-snowman svg { display: block; overflow: visible; }
+
+@keyframes xm-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+/* pops up a little further when you look at the photo */
+html.christmas .about-img-wrap:hover .xm-snowman {
+  animation-play-state: paused;
+  transform: translateY(-16px);
+  transition: transform 420ms cubic-bezier(.34,1.3,.64,1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xm-bough,
+  .xm-snowman,
+  .xm-lights::before,
+  .xm-lights::after { animation: none; }
+}
