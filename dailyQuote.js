@@ -45,20 +45,58 @@ const quotes = [
     
 ];
 
-// Function to get today's quote based on the current date
-function getDailyQuote() {
-    const today = new Date();
-    // Day of the year, not day of the month: getDate() only ever returns 1-31,
-    // which is less than quotes.length, so the modulo never wrapped and every
-    // quote past index 31 (plus index 0) could never be picked.
+// Small seeded random number generator (mulberry32). Math.random() can't be
+// seeded, and every visitor has to get the same shuffle, so the same seed
+// must always produce the same sequence of numbers.
+function seededRandom(seed) {
+    let a = seed >>> 0;
+    return function () {
+        a = (a + 0x6D2B79F5) >>> 0;
+        let t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+// The order the quotes are shown in during one cycle: the positions
+// 0..quotes.length-1, shuffled (Fisher-Yates) using the cycle number as the
+// seed. Same cycle number in, same order out, for everyone.
+function shuffledOrder(cycle) {
+    const order = quotes.map((_, i) => i);
+    const random = seededRandom(cycle);
+    for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+    }
+    return order;
+}
+
+// Function to get the quote for a date (today unless a date is passed in).
+// Every quote is shown once, in a shuffled order, before any quote repeats;
+// then the list is reshuffled into a new order for the next cycle.
+function getDailyQuote(date = new Date()) {
+    // Whole days since a fixed start date (Dec 31, 2025), so the count keeps
+    // climbing forever instead of resetting every January 1.
     // Counted via Date.UTC so a daylight-saving shift can't make two
     // consecutive days resolve to the same quote.
-    const dayOfYear = Math.floor(
-        (Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) -
-         Date.UTC(today.getFullYear(), 0, 0)) / 86400000
+    const dayCount = Math.floor(
+        (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) -
+         Date.UTC(2025, 11, 31)) / 86400000
     );
-    const index = dayOfYear % quotes.length;
-    return quotes[index];
+    const cycle = Math.floor(dayCount / quotes.length);  // which pass through the list
+    const position = dayCount % quotes.length;           // how far into that pass
+
+    const order = shuffledOrder(cycle);
+    // If this cycle would open with the quote the previous cycle closed on,
+    // swap the first two so the same quote never shows two days running.
+    if (cycle > 0 && order.length > 2) {
+        const previous = shuffledOrder(cycle - 1);
+        if (order[0] === previous[previous.length - 1]) {
+            [order[0], order[1]] = [order[1], order[0]];
+        }
+    }
+    return quotes[order[position]];
 }
 
 // Function to display the quote
