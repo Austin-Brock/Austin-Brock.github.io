@@ -42,6 +42,7 @@ const quotes = [
     { text: "The only man who never makes mistakes is the man who never does anything.", author: "Theodore Roosevelt" },
     { text: "It’s only a dream if you leave it in the pillow", author: "Chuck Demmings" },
     { text: "Eventually you gotta pull the trigger. Just make sure you know why", author: "Bangalore"},
+    { text: "Anything in life worth having is worth going through the trouble to get.", author: "My Dad"},
     
 ];
 
