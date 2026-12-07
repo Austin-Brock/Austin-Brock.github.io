@@ -693,6 +693,41 @@ section {
   letter-spacing: .04em;
 }
 
+/* ─── PAPERS SECTION ─────────────────────────────────────── */
+.papers-wrap { width: 100%; max-width: 820px; margin: 0 auto; }
+
+.papers-body {
+  padding: 1.5rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.papers-list { display: flex; flex-direction: column; gap: .2rem; }
+
+.paper-row {
+  display: flex;
+  align-items: flex-start;
+  gap: .7rem;
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: .82rem;
+  color: var(--text);
+  transition: color 180ms, padding-left 180ms, border-color 180ms;
+}
+
+.paper-row:last-child { border-bottom: none; }
+.paper-row:hover { padding-left: .5rem; border-color: rgba(0,229,255,.3); }
+
+.paper-info  { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.paper-title { color: var(--text-br); }
+.paper-title:hover { color: var(--cyan); }
+.paper-meta  { font-size: .7rem; color: var(--text-dim); }
+.paper-tags  { margin-top: .15rem; }
+.paper-links { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; }
+.paper-link  { white-space: nowrap; font-size: .72rem; color: var(--cyan); }
+.paper-link:hover { text-decoration: underline; }
+
 /* ─── CONTACT SECTION ────────────────────────────────────── */
 #contact { min-height: 70vh; align-items: center; }
 
@@ -762,6 +797,7 @@ section {
 #about   { animation-delay: .1s; }
 #experience { animation-delay: .1s; }
 #projects   { animation-delay: .1s; }
+#papers     { animation-delay: .1s; }
 #contact    { animation-delay: .1s; }
 
 @keyframes revealSection {

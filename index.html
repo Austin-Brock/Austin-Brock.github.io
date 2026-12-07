@@ -28,7 +28,8 @@
       <li><a href="#about"><span class="nav-num">01.</span>about</a></li>
       <li><a href="#experience"><span class="nav-num">02.</span>experience</a></li>
       <li><a href="#projects"><span class="nav-num">03.</span>projects</a></li>
-      <li><a href="#contact"><span class="nav-num">04.</span>contact</a></li>
+      <li><a href="#papers"><span class="nav-num">04.</span>papers</a></li>
+      <li><a href="#contact"><span class="nav-num">05.</span>contact</a></li>
       <li><a href="contact.html" class="nav-resume">resume.pdf ↗</a></li>
     </ul>
   </nav>
@@ -48,7 +49,8 @@
         <li><a href="#about" onclick="toggleMenu()">01. about</a></li>
         <li><a href="#experience" onclick="toggleMenu()">02. experience</a></li>
         <li><a href="#projects" onclick="toggleMenu()">03. projects</a></li>
-        <li><a href="#contact" onclick="toggleMenu()">04. contact</a></li>
+        <li><a href="#papers" onclick="toggleMenu()">04. papers</a></li>
+        <li><a href="#contact" onclick="toggleMenu()">05. contact</a></li>
       </div>
     </div>
   </nav>
@@ -358,13 +360,39 @@
       </div>
 
     </div>
+    <a href="#papers" class="scroll-hint">scroll_down() <span class="scroll-arrow">↓</span></a>
+  </section>
+
+  <!-- PAPERS SECTION -->
+  <section id="papers">
+    <div class="section-header">
+      <span class="section-num">// 04.</span>
+      <h2 class="section-title">paper_notes</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="papers-wrap">
+      <div class="terminal-window papers-terminal">
+        <div class="terminal-titlebar">
+          <div class="terminal-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="terminal-title">~/papers</span>
+        </div>
+        <div class="terminal-body papers-body">
+          <p class="t-comment">// notes on papers I've read · <span id="papers-count">0</span> files</p>
+          <div id="papers-list" class="papers-list"></div>
+        </div>
+      </div>
+    </div>
     <a href="#contact" class="scroll-hint">scroll_down() <span class="scroll-arrow">↓</span></a>
   </section>
 
   <!-- CONTACT SECTION -->
   <section id="contact">
     <div class="section-header">
-      <span class="section-num">// 04.</span>
+      <span class="section-num">// 05.</span>
       <h2 class="section-title">contact</h2>
       <div class="section-rule"></div>
     </div>
@@ -416,5 +444,6 @@
 
   <script src="script.js"></script>
   <script src="dailyQuote.js"></script>
+  <script src="papers.js"></script>
 </body>
 </html>
