@@ -43,6 +43,7 @@ const quotes = [
     { text: "It’s only a dream if you leave it in the pillow", author: "Chuck Demmings" },
     { text: "Eventually you gotta pull the trigger. Just make sure you know why", author: "Bangalore"},
     { text: "Anything in life worth having is worth going through the trouble to get.", author: "My Dad"},
+    { text: "I have no special talents. I am only passionately curious. -Albert Einstein", author: "Albert Einstein"},
     
 ];
 
